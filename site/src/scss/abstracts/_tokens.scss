@@ -30,7 +30,11 @@
   --fg: #edf6fc;
   --muted: #a9bdca;
   --line: #344d5e;
+  --line-strong: #668da0;
   --accent: #a6e7ff;
+  --focus: var(--accent);
+  --text-body: clamp(1rem, 0.94rem + 0.22vw, 1.125rem);
+  --text-ui: clamp(0.875rem, 0.84rem + 0.22vw, 1rem);
   --surface-quiet: #0d1924;
   --surface: #10232f;
   --art: #102c3c;

@@ -24,14 +24,13 @@ const tools = skillGroups.flatMap(({ tools }) => tools);
 <article class:list={['project', { 'project--featured': featured }]}>
   <div class="project__cover">
     <slot />
+    <span class="project__cover-fallback" hidden>
+      Preview unavailable
+    </span>
   </div>
   <div class="project__copy">
     <p class="project__type">{project.type}</p>
-    <h3>
-      <a href={project.url} class="project__link">
-        {project.title}
-      </a>
-    </h3>
+    <h3>{project.title}</h3>
     <dl class="project__facts">
       <div>
         <dt>Problem</dt>
@@ -57,9 +56,13 @@ const tools = skillGroups.flatMap(({ tools }) => tools);
       })}
     </ul>
     <div class="project__actions">
-      <span class="project__action-label" aria-hidden="true">
+      <a
+        class="project__action-link"
+        href={project.url}
+        aria-label={`${project.action} — ${project.title}`}
+      >
         {project.action} <Arrow diagonal />
-      </span>
+      </a>
       {project.source && (
         <a
           class="project__source-link"
@@ -72,3 +75,35 @@ const tools = skillGroups.flatMap(({ tools }) => tools);
     </div>
   </div>
 </article>
+
+<script>
+  for (const cover of document.querySelectorAll('.project__cover')) {
+    const image = cover.querySelector('img');
+    const fallback = cover.querySelector<HTMLElement>('.project__cover-fallback');
+    if (!image || !fallback) continue;
+
+    const showFallback = () => {
+      image.remove();
+      fallback.hidden = false;
+    };
+
+    image.addEventListener('error', showFallback, { once: true });
+    if (image.complete && image.naturalWidth === 0) showFallback();
+  }
+</script>
+
+<style>
+  .project__cover {
+    position: relative;
+  }
+
+  .project__cover-fallback {
+    position: absolute;
+    inset: 0;
+    align-content: center;
+    padding: 1rem;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface-quiet);
+  }
+</style>

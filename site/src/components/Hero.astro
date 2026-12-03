@@ -5,11 +5,6 @@ import { profile } from '../data/portfolio';
 const scene = '/assets/videos/hero-scene';
 const poster = '/assets/videos/hero-poster.webp';
 const headline = 'Imagine. Build. Evolve.';
-const headlineWords = headline.split(' ').map((word, index, words) => ({
-  letters: [...word],
-  offset: words.slice(0, index).join(' ').length + (index > 0 ? 1 : 0),
-  accent: index === words.length - 1,
-}));
 ---
 
 <section class="hero" aria-labelledby="intro-title">
@@ -23,21 +18,8 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
   <div class="hero__copy">
     <p class="hero__eyebrow">HELLO, WORLD. I'M FROSTTAIL.</p>
     <h1 id="intro-title" aria-label={headline}>
-      {headlineWords.map(({ letters, offset, accent }, index) => {
-        const Word = accent ? 'em' : 'span';
-        return (
-          <>
-            {index > 0 && ' '}
-            <Word class="hero__word" aria-hidden="true">
-              {letters.map((letter, letterIndex) => (
-                <span class="hero__letter" style={`--letter-index: ${offset + letterIndex}`}>
-                  {letter}
-                </span>
-              ))}
-            </Word>
-          </>
-        );
-      })}
+      <span class="hero__word">Imagine.</span> <span class="hero__word">Build.</span>{' '}
+      <em class="hero__word">Evolve.</em>
     </h1>
     <p class="hero__subtitle">Full-stack Developer · Frontend Engineering · AI Automation</p>
     <div class="hero__actions">
@@ -66,14 +48,16 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
 
 <script>
   const hero = document.querySelector<HTMLElement>('.hero');
+  const poster = hero?.querySelector<HTMLImageElement>('.hero__scene img');
   const video = hero?.querySelector('video');
   const button = hero?.querySelector<HTMLButtonElement>('.hero__motion');
   const header = document.querySelector('.site-header');
 
-  if (hero && video && button) {
+  if (hero && poster && video && button) {
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
     let pausedByUser = false;
+    let posterReady = false;
 
     video.addEventListener('playing', () => {
       video.classList.add('is-playing');
@@ -89,7 +73,7 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
         return;
       }
 
-      if (!visible || document.hidden || pausedByUser) {
+      if (!posterReady || !visible || document.hidden || pausedByUser) {
         video.pause();
         return;
       }
@@ -105,10 +89,27 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
         if (!video.paused || !visible || document.hidden || preference.matches || pausedByUser)
           return;
         video.classList.remove('is-playing');
+        if (video.error) {
+          button.hidden = true;
+          return;
+        }
         button.hidden = false;
         button.setAttribute('aria-label', 'Play scene');
       });
     };
+
+    // Give the decoded poster a frame before requesting the scene.
+    void poster
+      .decode()
+      .catch(() => {})
+      .then(() => {
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            posterReady = true;
+            syncPlayback();
+          }),
+        );
+      });
 
     button.addEventListener('click', () => {
       pausedByUser = !video.paused;
@@ -312,31 +313,6 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
   @media (prefers-reduced-motion: no-preference) {
     .hero__motion {
       transition: color 0.3s ease-in-out;
-    }
-
-    .hero__letter {
-      animation: type-letter 90ms ease-out calc(var(--letter-index) * 32ms) backwards;
-    }
-
-    @keyframes type-letter {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    .hero__copy {
-      animation: reveal 650ms ease-out both;
-    }
-
-    @keyframes reveal {
-      from {
-        opacity: 0;
-        transform: translateY(0.35rem);
-      }
     }
   }
 </style>
