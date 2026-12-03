@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import portfolioCover from '../assets/portfolio-cover.webp';
 import Arrow from '../components/Arrow.astro';
 import FrontendIllustration from '../components/FrontendIllustration.astro';
-import Portrait from '../components/Portrait.astro';
+import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import VideoCover from '../components/VideoCover.astro';
 import Layout from '../layouts/Layout.astro';
@@ -14,26 +14,9 @@ const description =
 ---
 
 <Layout title={`${profile.brand} | Home`} description={description}>
-  <section class="hero" aria-labelledby="intro-title">
-    <div class="hero__copy">
-      <h1 id="intro-title">
-        Hi, I’m <em>{profile.name}.</em>
-      </h1>
-      <p class="hero__role">{profile.role}</p>
-      <p class="hero__bio">{profile.bio}</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#work">
-          View my work <Arrow />
-        </a>
-        <a class="button button--secondary" href={profile.github}>
-          GitHub <Arrow diagonal />
-        </a>
-      </div>
-    </div>
-    <Portrait />
-  </section>
+  <Hero />
 
-  <section class="content-section" aria-labelledby="expertise-title">
+  <section data-fade-up class="content-section" aria-labelledby="expertise-title">
     <h2 id="expertise-title">Areas of expertise</h2>
     <div class="expertise-grid">
       {expertise.map(({ title, description }, index) => (
@@ -48,7 +31,7 @@ const description =
     </div>
   </section>
 
-  <section class="content-section" id="work" aria-labelledby="work-title">
+  <section data-fade-up class="content-section" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Featured projects</h2>
     <div class="project-grid">
       <ProjectCard project={projects.video}>
@@ -70,6 +53,7 @@ const description =
   </section>
 
   <section
+    data-fade-up
     class="content-section content-section--editorial"
     id="experience"
     aria-labelledby="experience-title"
@@ -86,6 +70,7 @@ const description =
   </section>
 
   <section
+    data-fade-up
     class="content-section content-section--editorial"
     id="skills"
     aria-labelledby="skills-title"
@@ -119,7 +104,7 @@ const description =
     </div>
   </section>
 
-  <section class="content-section lab" id="lab" aria-labelledby="lab-title">
+  <section data-fade-up class="content-section lab" id="lab" aria-labelledby="lab-title">
     <div class="lab__copy">
       <h2 class="lab__title" id="lab-title">
         {lab.title}
@@ -136,7 +121,12 @@ const description =
     </ol>
   </section>
 
-  <section class="content-section contact" id="contact" aria-labelledby="contact-title">
+  <section
+    data-fade-up
+    class="content-section contact"
+    id="contact"
+    aria-labelledby="contact-title"
+  >
     <h2 class="contact__title" id="contact-title">
       Contact
     </h2>
@@ -145,3 +135,9 @@ const description =
     </a>
   </section>
 </Layout>
+
+<script>
+  import { observeFadeUps } from '../scripts/fade-up';
+
+  observeFadeUps();
+</script>

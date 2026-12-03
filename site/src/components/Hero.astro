@@ -1,0 +1,331 @@
+---
+import Arrow from './Arrow.astro';
+import { profile } from '../data/portfolio';
+
+const scene = '/assets/videos/hero-scene';
+const poster = '/assets/videos/hero-poster.webp';
+const headline = 'Imagine. Build. Evolve.';
+const headlineWords = headline.split(' ').map((word, index, words) => ({
+  letters: [...word],
+  offset: words.slice(0, index).join(' ').length + (index > 0 ? 1 : 0),
+  accent: index === words.length - 1,
+}));
+---
+
+<section class="hero" aria-labelledby="intro-title">
+  <div class="hero__scene" aria-hidden="true">
+    <img src={poster} alt="" width="1284" height="724" fetchpriority="high" />
+    <video muted loop playsinline preload="none" poster={poster}>
+      <source data-src={`${scene}.webm`} type="video/webm" />
+      <source data-src={`${scene}.mp4`} type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero__copy">
+    <p class="hero__eyebrow">HELLO, WORLD. I'M FROSTTAIL.</p>
+    <h1 id="intro-title" aria-label={headline}>
+      {headlineWords.map(({ letters, offset, accent }, index) => {
+        const Word = accent ? 'em' : 'span';
+        return (
+          <>
+            {index > 0 && ' '}
+            <Word class="hero__word" aria-hidden="true">
+              {letters.map((letter, letterIndex) => (
+                <span class="hero__letter" style={`--letter-index: ${offset + letterIndex}`}>
+                  {letter}
+                </span>
+              ))}
+            </Word>
+          </>
+        );
+      })}
+    </h1>
+    <p class="hero__subtitle">Full-stack Developer · Frontend Engineering · AI Automation</p>
+    <div class="hero__actions">
+      <a class="button button--primary" href="#work">
+        Explore my work <Arrow />
+      </a>
+      <a class="button button--secondary" href={profile.github}>
+        GitHub <Arrow diagonal />
+      </a>
+    </div>
+  </div>
+  <div class="hero__controls">
+    <a class="hero__scroll" href="#expertise-title" aria-label="Scroll to Areas of Expertise">
+      <span aria-hidden="true">↓</span>
+    </a>
+    <button class="hero__motion" type="button" aria-label="Pause scene" hidden>
+      <svg class="hero__pause-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M5.5 3.5v9m5-9v9" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+      <svg class="hero__play-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M5 3l8 5-8 5z" fill="currentColor" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const video = hero?.querySelector('video');
+  const button = hero?.querySelector<HTMLButtonElement>('.hero__motion');
+  const header = document.querySelector('.site-header');
+
+  if (hero && video && button) {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let pausedByUser = false;
+
+    video.addEventListener('playing', () => {
+      video.classList.add('is-playing');
+      button.hidden = false;
+      button.setAttribute('aria-label', 'Pause scene');
+    });
+
+    const syncPlayback = () => {
+      if (preference.matches) {
+        video.pause();
+        video.classList.remove('is-playing');
+        button.hidden = true;
+        return;
+      }
+
+      if (!visible || document.hidden || pausedByUser) {
+        video.pause();
+        return;
+      }
+
+      if (!video.querySelector('source[src]')) {
+        for (const source of video.querySelectorAll('source')) {
+          source.src = source.dataset.src ?? '';
+        }
+        video.load();
+      }
+
+      video.play().catch(() => {
+        if (!video.paused || !visible || document.hidden || preference.matches || pausedByUser)
+          return;
+        video.classList.remove('is-playing');
+        button.hidden = false;
+        button.setAttribute('aria-label', 'Play scene');
+      });
+    };
+
+    button.addEventListener('click', () => {
+      pausedByUser = !video.paused;
+      if (pausedByUser) button.setAttribute('aria-label', 'Play scene');
+      syncPlayback();
+    });
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    }).observe(hero);
+
+    const syncHeader = () => {
+      header?.classList.toggle(
+        'is-solid',
+        hero.getBoundingClientRect().bottom <= (header?.clientHeight ?? 0),
+      );
+    };
+
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    window.addEventListener('resize', syncHeader);
+    syncHeader();
+
+    preference.addEventListener('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    width: calc(100% + 2rem);
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+    min-height: max(100svh, 36rem);
+    background: #0b172b;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: max(6rem, 11svh) 1rem 1.25rem;
+  }
+
+  .hero__scene {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+
+  .hero__scene > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+  }
+
+  .hero__scene video {
+    opacity: 0;
+  }
+
+  .hero__scene video.is-playing {
+    opacity: 1;
+  }
+
+  .hero__scene::after {
+    --corner-shade: radial-gradient(
+      ellipse clamp(15rem, 18vw, 23rem) clamp(9rem, 13vh, 13rem) at top left,
+      #03060c 0 42%,
+      #03060ce8 58%,
+      transparent 100%
+    );
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      var(--corner-shade), linear-gradient(180deg, transparent 77%, var(--bg)),
+      radial-gradient(ellipse 37% 28% at 50% 22%, #081326b0, transparent);
+  }
+
+  .hero__copy {
+    text-shadow: 0 2px 18px #030811;
+  }
+
+  .hero__eyebrow {
+    color: var(--accent);
+    font: 500 clamp(0.65rem, 1.2vw, 0.8rem)/1.4 var(--mono);
+    letter-spacing: 0.17em;
+  }
+
+  .hero h1 {
+    margin-block: 0.5rem 0.6rem;
+    font-size: clamp(2.65rem, min(6vw, 9svh), 7rem);
+  }
+
+  .hero__subtitle {
+    color: var(--fg);
+    font-size: clamp(0.81rem, 1.55vw, 1.07rem);
+    text-wrap: balance;
+  }
+
+  .hero__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: clamp(0.75rem, 2svh, 1.25rem);
+    text-shadow: none;
+  }
+
+  .hero__actions .button--secondary {
+    background: #0b172bd9;
+    border-color: #a6e7ff73;
+  }
+
+  .hero__controls {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    margin-top: 1.25rem;
+  }
+
+  .hero__scroll {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #a6e7ff73;
+    border-radius: 50px;
+    background: #080f17e6;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .hero__motion {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .hero__motion:hover,
+  .hero__motion:focus-visible {
+    color: var(--fg);
+  }
+
+  .hero__motion[aria-label='Pause scene'] .hero__play-icon,
+  .hero__motion[aria-label='Play scene'] .hero__pause-icon,
+  .hero__motion[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 42rem) {
+    .hero {
+      padding-top: max(7.25rem, 16svh);
+    }
+
+    .hero__scene {
+      top: 11%;
+    }
+
+    .hero__scene::after {
+      background:
+        var(--corner-shade),
+        linear-gradient(180deg, #0b172b, transparent 28%, transparent 75%, var(--bg)),
+        radial-gradient(ellipse 85% 34% at 50% 17%, #081326a6, transparent);
+    }
+
+    .hero h1 {
+      max-width: 13ch;
+      margin-inline: auto;
+    }
+  }
+
+  .hero__word {
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__motion {
+      transition: color 0.3s ease-in-out;
+    }
+
+    .hero__letter {
+      animation: type-letter 90ms ease-out calc(var(--letter-index) * 32ms) backwards;
+    }
+
+    @keyframes type-letter {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hero__copy {
+      animation: reveal 650ms ease-out both;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(0.35rem);
+      }
+    }
+  }
+</style>
