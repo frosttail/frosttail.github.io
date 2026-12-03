@@ -1,0 +1,14 @@
+{
+  "name": "frosttail-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:preview": "astro build && node scripts/export-preview.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

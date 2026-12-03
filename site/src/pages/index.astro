@@ -1,0 +1,69 @@
+---
+import Arrow from '../components/Arrow.astro';
+import FrontendIllustration from '../components/FrontendIllustration.astro';
+import Portrait from '../components/Portrait.astro';
+import Layout from '../layouts/Layout.astro';
+import { profile } from '../data/portfolio';
+
+const [title, titleAccent] = profile.tagline;
+const description = `${profile.name}, a ${profile.role.toLowerCase()}. Explore Frosttail’s frontend interests and toolkit.`;
+---
+<Layout title={`${profile.brand} | Home`} description={description}>
+  <div class="bento">
+    <div class="column center">
+      <section class="intro tile" aria-labelledby="intro-title">
+        <h1 id="intro-title">{title} <em>{titleAccent}</em></h1>
+        <p>I’m {profile.name}, a {profile.role.toLowerCase()}.</p>
+      </section>
+      <Portrait />
+    </div>
+
+    <div class="column left">
+      <section class="profile info tile" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">Profile</h2>
+        <div class="profile-name">
+          <span class="monogram" aria-hidden="true">{profile.initials}</span>
+          <strong>{profile.name}</strong>
+        </div>
+        <p>{profile.bio}</p>
+      </section>
+
+      <section class="toolkit info tile" id="toolkit" aria-labelledby="toolkit-title">
+        <h2 id="toolkit-title">Toolkit</h2>
+        <ul class="tool-list">
+          {profile.tools.map(({ label, mark }) => (
+            <li>
+              <span class="tool-mark" aria-hidden="true">{mark}</span>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="info tile" aria-labelledby="interests-title">
+        <h2 id="interests-title">Interests</h2>
+        <ul class="interest-list">
+          {profile.focus.map((area) => (
+            <li>{area}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <div class="column right">
+      <div class="account info tile">
+        <p>Handle</p>
+        <p>{profile.handle}</p>
+      </div>
+      <section class="focus info tile" aria-labelledby="focus-title">
+        <h2 id="focus-title">Frontend focus</h2>
+        <FrontendIllustration />
+        <p>{profile.frontendFocus}</p>
+      </section>
+      <section class="info tile" aria-labelledby="links-title">
+        <h2 id="links-title">Find me online</h2>
+        <a class="profile-link" href={profile.github}>GitHub <Arrow diagonal /></a>
+      </section>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,10 @@
+node_modules/
+.idea/
+*:Zone.Identifier
+
+# Keep review material and unused avatar originals local.
+/docs/
+/reference.png
+/assets/my-avatar/*
+!/assets/my-avatar/neutral.webp
+!/assets/my-avatar/excited.webp
