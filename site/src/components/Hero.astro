@@ -50,7 +50,7 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
     </div>
   </div>
   <div class="hero__controls">
-    <a class="hero__scroll" href="#expertise-title" aria-label="Scroll to Areas of Expertise">
+    <a class="hero__scroll" href="#about" aria-label="Scroll to About me">
       <span aria-hidden="true">↓</span>
     </a>
     <button class="hero__motion" type="button" aria-label="Pause scene" hidden>
@@ -150,7 +150,7 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: max(6rem, 11svh) 1rem 1.25rem;
+    padding: max(6.25rem, 12svh) 1rem 1.25rem;
   }
 
   .hero__scene {
@@ -187,7 +187,7 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
     position: absolute;
     inset: 0;
     background:
-      var(--corner-shade), linear-gradient(180deg, transparent 77%, var(--bg)),
+      var(--corner-shade), linear-gradient(180deg, transparent 66%, #080f1780 86%, var(--bg)),
       radial-gradient(ellipse 37% 28% at 50% 22%, #081326b0, transparent);
   }
 
@@ -208,7 +208,7 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
 
   .hero__subtitle {
     color: var(--fg);
-    font-size: clamp(0.81rem, 1.55vw, 1.07rem);
+    font-size: clamp(0.95rem, 1.65vw, 1.18rem);
     text-wrap: balance;
   }
 
@@ -227,10 +227,10 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
   }
 
   .hero__controls {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    align-items: end;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
     margin-top: 1.25rem;
   }
 
@@ -247,17 +247,15 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
   }
 
   .hero__motion {
-    position: absolute;
-    right: 0;
-    bottom: 0;
     display: inline-grid;
     place-items: center;
     min-width: 44px;
     min-height: 44px;
     padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
+    border: 1px solid #a6e7ff73;
+    border-radius: 50%;
+    background: #080f17e6;
+    color: var(--accent);
     cursor: pointer;
   }
 
@@ -274,7 +272,7 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
 
   @media (max-width: 42rem) {
     .hero {
-      padding-top: max(7.25rem, 16svh);
+      padding-top: max(7.5rem, 14svh);
     }
 
     .hero__scene {
@@ -284,13 +282,26 @@ const headlineWords = headline.split(' ').map((word, index, words) => ({
     .hero__scene::after {
       background:
         var(--corner-shade),
-        linear-gradient(180deg, #0b172b, transparent 28%, transparent 75%, var(--bg)),
+        linear-gradient(
+          180deg,
+          #0b172b,
+          transparent 28%,
+          transparent 67%,
+          #080f1780 87%,
+          var(--bg)
+        ),
         radial-gradient(ellipse 85% 34% at 50% 17%, #081326a6, transparent);
     }
 
     .hero h1 {
       max-width: 13ch;
       margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .hero {
+      padding-top: max(9.5rem, 16svh);
     }
   }
 

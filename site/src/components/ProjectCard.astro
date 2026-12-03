@@ -1,11 +1,14 @@
 ---
 import Arrow from './Arrow.astro';
+import { skillGroups } from '../data/portfolio';
 
 interface Props {
+  featured?: boolean;
   project: {
     title: string;
     type: string;
     description: string;
+    problem: string;
     role: string;
     stack: readonly string[];
     url: string;
@@ -14,10 +17,11 @@ interface Props {
   };
 }
 
-const { project } = Astro.props;
+const { project, featured } = Astro.props;
+const tools = skillGroups.flatMap(({ tools }) => tools);
 ---
 
-<article class="project">
+<article class:list={['project', { 'project--featured': featured }]}>
   <div class="project__cover">
     <slot />
   </div>
@@ -28,14 +32,29 @@ const { project } = Astro.props;
         {project.title}
       </a>
     </h3>
-    <p class="project__description">{project.description}</p>
-    <p class="project__role">
-      <strong>Role</strong> {project.role}
-    </p>
+    <dl class="project__facts">
+      <div>
+        <dt>Problem</dt>
+        <dd>{project.problem}</dd>
+      </div>
+      <div>
+        <dt>Solution</dt>
+        <dd>{project.description}</dd>
+      </div>
+      <div>
+        <dt>My role</dt>
+        <dd>{project.role}</dd>
+      </div>
+    </dl>
     <ul class="project__stack" role="list" aria-label="Technology stack">
-      {project.stack.map((tool) => (
-        <li>{tool}</li>
-      ))}
+      {project.stack.map((tool) => {
+        const Icon = tools.find(({ label }) => label === tool)?.icon;
+        return (
+          <li>
+            {Icon && <Icon width={16} height={16} aria-hidden="true" />} {tool}
+          </li>
+        );
+      })}
     </ul>
     <div class="project__actions">
       <span class="project__action-label" aria-hidden="true">

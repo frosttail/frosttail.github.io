@@ -1,0 +1,273 @@
+---
+const categories = ['All', 'UI', 'Content', 'Motion'];
+const samples = [
+  { category: 'UI', title: 'Navigation', detail: 'Responsive site header' },
+  { category: 'Content', title: 'Article adapter', detail: 'Structured page fields' },
+  { category: 'Motion', title: 'Scene controls', detail: 'Playback and motion preferences' },
+  { category: 'UI', title: 'Media card', detail: 'Container-aware layout' },
+  { category: 'Content', title: 'Collection index', detail: 'Category-based browsing' },
+  { category: 'Motion', title: 'Scroll cue', detail: 'An in-page navigation affordance' },
+];
+---
+
+<section class="content-section playground" id="lab" aria-labelledby="lab-title">
+  <h2 id="lab-title">Frontend playground</h2>
+  <p class="section-intro">Try two interface patterns with sample data.</p>
+
+  <div class="playground__grid">
+    <article class="playground__demo" data-catalog>
+      <h3>Filter a collection</h3>
+      <p>Choose a category to narrow the component catalog.</p>
+      <div class="playground__filters" role="group" aria-label="Component category" hidden>
+        {categories.map((category) => (
+          <button type="button" data-category={category} aria-pressed={category === 'All'}>
+            {category}
+          </button>
+        ))}
+      </div>
+      <p class="playground__status" role="status">
+        {samples.length} components
+      </p>
+      <ul class="playground__results" role="list">
+        {samples.map(({ category, title, detail }) => (
+          <li data-sample={category}>
+            <span>{category}</span>
+            <strong>{title}</strong>
+            <small>{detail}</small>
+          </li>
+        ))}
+      </ul>
+    </article>
+
+    <article class="playground__demo" data-resizer>
+      <h3>Resize a component</h3>
+      <p>Change the preview width to see when the card switches layout.</p>
+      <div class="playground__slider" hidden>
+        <label for="component-width">
+          Preview width{' '}
+          <output for="component-width" id="component-width-value" aria-live="off"></output>
+        </label>
+        <input
+          id="component-width"
+          type="range"
+          min="224"
+          max="496"
+          step="1"
+          value="496"
+          aria-describedby="component-width-value"
+        />
+      </div>
+      <div class="playground__stage">
+        <div class="playground__preview">
+          <figure class="playground__media">
+            <img
+              src="/assets/videos/hero-poster.webp"
+              alt=""
+              width="1284"
+              height="724"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Blue hour</strong>
+              <span>The Frosttail scene</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  const catalog = document.querySelector('[data-catalog]');
+  const filters = catalog?.querySelector<HTMLElement>('.playground__filters');
+  const status = catalog?.querySelector('.playground__status');
+
+  if (catalog && filters && status) {
+    const buttons = [...filters.querySelectorAll('button')];
+    const samples = [...catalog.querySelectorAll<HTMLElement>('[data-sample]')];
+    filters.hidden = false;
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const category = button.dataset.category;
+        for (const option of buttons)
+          option.setAttribute('aria-pressed', String(option === button));
+        let count = 0;
+        for (const sample of samples) {
+          sample.hidden = category !== 'All' && sample.dataset.sample !== category;
+          if (!sample.hidden) count++;
+        }
+        status.textContent = `${count} components`;
+      });
+    }
+  }
+
+  const slider = document.querySelector<HTMLElement>('.playground__slider');
+  const input = slider?.querySelector('input');
+  const output = slider?.querySelector('output');
+  const preview = document.querySelector<HTMLElement>('.playground__preview');
+  const stage = preview?.parentElement;
+
+  if (slider && input && output && preview && stage) {
+    const update = () => {
+      preview.style.width = `${input.valueAsNumber}px`;
+      output.value = `${input.value} px`;
+    };
+    const fit = () => {
+      const previousMax = Number(input.max);
+      const atMax = input.valueAsNumber === previousMax;
+      const available = Math.min(496, stage.clientWidth);
+      input.min = String(Math.min(180, available));
+      input.max = String(available);
+      input.disabled = input.min === input.max;
+      if (atMax) input.value = input.max;
+      update();
+    };
+    slider.hidden = false;
+    input.addEventListener('input', update);
+    new ResizeObserver(fit).observe(stage);
+    fit();
+  }
+</script>
+
+<style>
+  .playground__grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.8rem;
+  }
+
+  .playground__demo {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: #101e30;
+  }
+
+  .playground__demo > p {
+    margin-block: 0.55rem 1rem;
+    color: var(--muted);
+  }
+
+  .playground__filters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .playground__filters button {
+    min-height: 44px;
+    padding-inline: 0.85rem;
+    border: 1px solid #54768e;
+    border-radius: 0.5rem;
+    background: #101e30;
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  .playground__filters button:hover {
+    border-color: var(--accent);
+  }
+
+  .playground__filters button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .playground__demo .playground__status {
+    margin-block: 1rem 0.5rem;
+    font-size: 0.91rem;
+  }
+
+  .playground__results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .playground__results li:not([hidden]) {
+    display: grid;
+    gap: 0.18rem;
+    align-content: start;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .playground__results span {
+    color: var(--accent);
+    font-size: 0.79rem;
+  }
+
+  .playground__results small,
+  figcaption span {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  label {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  output {
+    color: var(--accent);
+    font: 0.9rem/1.7 var(--mono);
+  }
+
+  input {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  .playground__stage {
+    margin-top: 0.8rem;
+  }
+
+  .playground__preview {
+    width: 100%;
+    max-width: 100%;
+    container-type: inline-size;
+  }
+
+  .playground__media {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid #54768e;
+    border-radius: 0.7rem;
+    background: #0b1521;
+  }
+
+  .playground__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  figcaption {
+    display: grid;
+    align-content: center;
+    padding: 1rem;
+  }
+
+  @container (min-width: 250px) {
+    .playground__media {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  @media (min-width: 55rem) {
+    .playground__grid {
+      grid-template-columns: 1fr 1.05fr;
+    }
+  }
+</style>

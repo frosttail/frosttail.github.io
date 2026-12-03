@@ -1,0 +1,158 @@
+---
+import { projects } from '../data/portfolio';
+import Arrow from './Arrow.astro';
+---
+
+<section class="content-section showcase" id="showcase" aria-labelledby="showcase-title">
+  <h2 id="showcase-title">Component showcase</h2>
+
+  <div class="showcase__flow">
+    <article class="showcase__row">
+      <div class="showcase__copy">
+        <h3>Buttons</h3>
+        <p>Filled and outlined actions show which step comes first.</p>
+      </div>
+      <div class="showcase__stage showcase__stage--actions">
+        <a class="button button--primary" href={projects.video.url}>
+          Open the guide <Arrow diagonal />
+        </a>
+        <a class="button button--secondary" href={projects.video.source}>
+          View source <Arrow diagonal />
+        </a>
+      </div>
+    </article>
+
+    <article class="showcase__row">
+      <div class="showcase__copy">
+        <h3>Cards</h3>
+        <p>A consistent image ratio keeps cards aligned as their titles and descriptions change.</p>
+      </div>
+      <div class="showcase__stage showcase__stage--cards">
+        <a class="showcase-card" href={projects.video.url}>
+          <img
+            src="https://picsum.photos/640/360?random=1"
+            alt=""
+            loading="lazy"
+            width="640"
+            height="360"
+          />
+          <span>
+            {projects.video.title} <Arrow diagonal />
+          </span>
+        </a>
+        <a class="showcase-card" href={projects.portfolio.url}>
+          <img
+            src="https://picsum.photos/640/360?random=2"
+            width="640"
+            height="360"
+            alt=""
+            loading="lazy"
+          />
+          <span>
+            {projects.portfolio.title} <Arrow diagonal />
+          </span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style lang="scss">
+  .showcase__flow {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .showcase__row {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--surface-quiet);
+  }
+
+  .showcase__copy p {
+    max-width: 33ch;
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+
+  .showcase__stage {
+    min-width: 0;
+    padding: clamp(0.75rem, 3vw, 2rem);
+    border-radius: 0.6rem;
+    background: var(--surface);
+  }
+
+  .showcase__stage--actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    min-height: 9rem;
+  }
+
+  .showcase__stage--cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .showcase-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    text-decoration: none;
+  }
+
+  .showcase-card:is(:hover, :focus-visible) {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .showcase-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--art);
+    border-radius: 0.45rem 0.45rem 0 0;
+  }
+
+  .showcase-card span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  @media (min-width: 52rem) {
+    .showcase__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 2rem;
+    }
+
+    .showcase__row:nth-child(even) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+      .showcase__copy {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .showcase__stage {
+        grid-column: 1;
+        grid-row: 1;
+      }
+    }
+  }
+</style>

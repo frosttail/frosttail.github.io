@@ -1,0 +1,33 @@
+---
+interface Props {
+  kind: 'content' | 'workflow';
+}
+
+const { kind } = Astro.props;
+---
+
+<svg class="expertise-art" viewBox="0 0 240 132" aria-hidden="true">
+  <g fill="none" stroke="#6699b7" stroke-width="1.5">
+    {kind === 'content' ? (
+      <>
+        <path d="M70 45h33v21h37M70 87h33V66" />
+        <rect x="12" y="29" width="58" height="31" rx="5" fill="#17344a" />
+        <rect x="12" y="72" width="58" height="31" rx="5" fill="#17344a" />
+        <rect x="140" y="23" width="88" height="86" rx="7" fill="#112739" />
+        <path d="M140 43h88m-74 48h22m9 0h28" />
+        <path d="M24 41h32m-32 8h20m-20 35h32m-32 8h20" stroke="#a6e7ff" />
+        <rect x="154" y="54" width="60" height="24" rx="3" fill="#315b74" />
+      </>
+    ) : (
+      <>
+        <path d="M73 65h39m19 0h32m38 20v26H42V85" stroke-dasharray="4 4" />
+        <rect x="11" y="43" width="62" height="43" rx="6" fill="#17344a" />
+        <path d="M25 58h34m-34 13h23" stroke="#a6e7ff" />
+        <path d="m121 41 10 16 17 8-17 8-10 16-10-16-17-8 17-8z" fill="#315b74" stroke="#a6e7ff" />
+        <rect x="163" y="43" width="64" height="43" rx="6" fill="#17344a" />
+        <path d="m182 65 10 9 17-20" stroke="#a6e7ff" stroke-width="2" />
+        <path d="m36 92 6-7 6 7" stroke="#a6e7ff" />
+      </>
+    )}
+  </g>
+</svg>

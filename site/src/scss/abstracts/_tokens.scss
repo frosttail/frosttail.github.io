@@ -25,6 +25,7 @@
 
 :root {
   color-scheme: dark;
+  --gutter: clamp(1rem, 4vw, 4rem);
   --bg: #080f17;
   --fg: #edf6fc;
   --muted: #a9bdca;
@@ -37,7 +38,7 @@
   --serif: 'Instrument Serif', Georgia, serif;
   --mono: 'JetBrains Mono', monospace;
   font:
-    1rem/1.6 Inter,
+    1rem/1.65 Inter,
     sans-serif;
   color: var(--fg);
   background: var(--bg);
