@@ -1,69 +1,147 @@
 ---
+import { Image } from 'astro:assets';
+import portfolioCover from '../assets/portfolio-cover.webp';
 import Arrow from '../components/Arrow.astro';
 import FrontendIllustration from '../components/FrontendIllustration.astro';
 import Portrait from '../components/Portrait.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import VideoCover from '../components/VideoCover.astro';
 import Layout from '../layouts/Layout.astro';
-import { profile } from '../data/portfolio';
+import { experience, expertise, lab, profile, projects, skillGroups } from '../data/portfolio';
 
-const [title, titleAccent] = profile.tagline;
-const description = `${profile.name}, a ${profile.role.toLowerCase()}. Explore Frosttail’s frontend interests and toolkit.`;
+const description =
+  'Chanwut (Frosttail), a full-stack developer focused on frontend engineering, CMS integration, and AI-assisted development.';
 ---
+
 <Layout title={`${profile.brand} | Home`} description={description}>
-  <div class="bento">
-    <div class="column center">
-      <section class="intro tile" aria-labelledby="intro-title">
-        <h1 id="intro-title">{title} <em>{titleAccent}</em></h1>
-        <p>I’m {profile.name}, a {profile.role.toLowerCase()}.</p>
-      </section>
-      <Portrait />
-    </div>
-
-    <div class="column left">
-      <section class="profile info tile" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">Profile</h2>
-        <div class="profile-name">
-          <span class="monogram" aria-hidden="true">{profile.initials}</span>
-          <strong>{profile.name}</strong>
-        </div>
-        <p>{profile.bio}</p>
-      </section>
-
-      <section class="toolkit info tile" id="toolkit" aria-labelledby="toolkit-title">
-        <h2 id="toolkit-title">Toolkit</h2>
-        <ul class="tool-list">
-          {profile.tools.map(({ label, mark }) => (
-            <li>
-              <span class="tool-mark" aria-hidden="true">{mark}</span>
-              {label}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="info tile" aria-labelledby="interests-title">
-        <h2 id="interests-title">Interests</h2>
-        <ul class="interest-list">
-          {profile.focus.map((area) => (
-            <li>{area}</li>
-          ))}
-        </ul>
-      </section>
-    </div>
-
-    <div class="column right">
-      <div class="account info tile">
-        <p>Handle</p>
-        <p>{profile.handle}</p>
+  <section class="hero" aria-labelledby="intro-title">
+    <div class="hero__copy">
+      <h1 id="intro-title">
+        Hi, I’m <em>{profile.name}.</em>
+      </h1>
+      <p class="hero__role">{profile.role}</p>
+      <p class="hero__bio">{profile.bio}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#work">
+          View my work <Arrow />
+        </a>
+        <a class="button button--secondary" href={profile.github}>
+          GitHub <Arrow diagonal />
+        </a>
       </div>
-      <section class="focus info tile" aria-labelledby="focus-title">
-        <h2 id="focus-title">Frontend focus</h2>
-        <FrontendIllustration />
-        <p>{profile.frontendFocus}</p>
-      </section>
-      <section class="info tile" aria-labelledby="links-title">
-        <h2 id="links-title">Find me online</h2>
-        <a class="profile-link" href={profile.github}>GitHub <Arrow diagonal /></a>
-      </section>
     </div>
-  </div>
+    <Portrait />
+  </section>
+
+  <section class="content-section" aria-labelledby="expertise-title">
+    <h2 id="expertise-title">Areas of expertise</h2>
+    <div class="expertise-grid">
+      {expertise.map(({ title, description }, index) => (
+        <article class:list={['expertise-card', { 'expertise-card--featured': index === 0 }]}>
+          <div>
+            <h3>{title}</h3>
+            <p class="expertise-card__description">{description}</p>
+          </div>
+          {index === 0 && <FrontendIllustration />}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="content-section" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Featured projects</h2>
+    <div class="project-grid">
+      <ProjectCard project={projects.video}>
+        <VideoCover />
+      </ProjectCard>
+      <ProjectCard project={projects.portfolio}>
+        <div class="portfolio-cover">
+          <Image
+            class="portfolio-cover__image"
+            src={portfolioCover}
+            width={624}
+            format="webp"
+            loading="lazy"
+            alt="Screenshot of the original Blue Hour portfolio with the Frosttail avatar at its center"
+          />
+        </div>
+      </ProjectCard>
+    </div>
+  </section>
+
+  <section
+    class="content-section content-section--editorial"
+    id="experience"
+    aria-labelledby="experience-title"
+  >
+    <h2 id="experience-title">Experience</h2>
+    <div class="experience-list">
+      {experience.map(({ title, description }) => (
+        <div class="experience-list__item">
+          <h3 class="experience-list__title">{title}</h3>
+          <p class="experience-list__description">{description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section
+    class="content-section content-section--editorial"
+    id="skills"
+    aria-labelledby="skills-title"
+  >
+    <h2 id="skills-title">Technical skills</h2>
+    <div class="skill-groups">
+      {skillGroups.map(({ title, tools }) => (
+        <div class="skill-group">
+          <h3 class="skill-group__title">{title}</h3>
+          <ul class="skill-group__tools" role="list">
+            {tools.map((tool) => {
+              const Icon = 'icon' in tool ? tool.icon : undefined;
+              return (
+                <li class="skill-group__tool">
+                  {Icon && (
+                    <Icon
+                      class="skill-group__icon"
+                      width={16}
+                      height={16}
+                      aria-hidden="true"
+                      focusable="false"
+                    />
+                  )}
+                  {tool.label}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="content-section lab" id="lab" aria-labelledby="lab-title">
+    <div class="lab__copy">
+      <h2 class="lab__title" id="lab-title">
+        {lab.title}
+      </h2>
+      <p class="lab__description">{lab.description}</p>
+      <a class="text-link lab__workflow-link" href={projects.video.url}>
+        See the workflow <Arrow diagonal />
+      </a>
+    </div>
+    <ol class="lab__steps">
+      {lab.steps.map((step) => (
+        <li class="lab__step">{step}</li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="content-section contact" id="contact" aria-labelledby="contact-title">
+    <h2 class="contact__title" id="contact-title">
+      Contact
+    </h2>
+    <a class="button button--secondary contact__link" href={profile.github}>
+      {profile.handle} on GitHub <Arrow diagonal />
+    </a>
+  </section>
 </Layout>

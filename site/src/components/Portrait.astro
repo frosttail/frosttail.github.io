@@ -1,13 +1,10 @@
----
-import { Image } from 'astro:assets';
-import avatar from '../../../assets/my-avatar/neutral.webp';
-import wave from '../../../assets/my-avatar/excited.webp';
-
-const portraitWidths = [288, 432, 512];
-const portraitSizes = '(max-width: 500px) 84vw, 416px';
----
-<figure class="portrait tile">
-  <svg class="portrait-art" viewBox="0 0 420 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<figure class="portrait">
+  <svg
+    class="portrait__art"
+    viewBox="0 0 420 400"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
     <defs>
       <radialGradient id="portrait-light" cx=".52" cy=".36" r=".64">
         <stop stop-color="#193c50" />
@@ -31,36 +28,54 @@ const portraitSizes = '(max-width: 500px) 84vw, 416px';
       <circle cx="37" cy="240" r="3" opacity=".8" />
     </g>
   </svg>
-  <Image
-    class="portrait-neutral"
-    src={avatar}
-    widths={portraitWidths}
-    sizes={portraitSizes}
-    format="webp"
-    priority
-    alt="Illustrated Frosttail avatar wearing round glasses and a blue hoodie"
+  <img
+    id="portrait-image"
+    class="portrait__image"
+    src="/assets/images/profile-1-still.png"
+    data-still-src="/assets/images/profile-1-still.png"
+    data-animated-src="/assets/images/profile-1.gif"
+    alt="Frosttail wears headphones and codes at a computer while bobbing along to music"
+    width="440"
+    height="441"
+    fetchpriority="high"
   />
-  <Image
-    class="portrait-excited"
-    src={wave}
-    widths={portraitWidths}
-    sizes={portraitSizes}
-    format="webp"
-    loading="lazy"
-    alt=""
-  />
-  <button class="portrait-toggle" type="button" aria-pressed="false" hidden>Wave hello</button>
+  <button class="portrait__motion-toggle" type="button" aria-controls="portrait-image" hidden>
+    Play animation
+  </button>
 </figure>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>('.portrait-toggle');
+  const portraitImage = document.querySelector<HTMLImageElement>('#portrait-image');
+  const motionToggle = document.querySelector<HTMLButtonElement>('.portrait__motion-toggle');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (button) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const waving = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed', String(waving));
-      button.closest('.portrait')?.classList.toggle('is-waving', waving);
+  if (portraitImage && motionToggle) {
+    const stillSrc = portraitImage.dataset.stillSrc;
+    const animatedSrc = portraitImage.dataset.animatedSrc;
+    let isPlaying = !reducedMotion.matches;
+
+    const updateMotion = () => {
+      portraitImage.src = isPlaying ? animatedSrc! : stillSrc!;
+      motionToggle.textContent = isPlaying ? 'Pause animation' : 'Play animation';
+      motionToggle.setAttribute(
+        'aria-label',
+        isPlaying ? 'Pause character animation' : 'Play character animation',
+      );
+      motionToggle.hidden = false;
+    };
+
+    updateMotion();
+
+    motionToggle.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      updateMotion();
+    });
+
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        isPlaying = false;
+        updateMotion();
+      }
     });
   }
 </script>

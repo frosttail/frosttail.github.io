@@ -8,3 +8,6 @@ node_modules/
 /assets/my-avatar/*
 !/assets/my-avatar/neutral.webp
 !/assets/my-avatar/excited.webp
+
+# Generated Astro production output.
+/site/dist/

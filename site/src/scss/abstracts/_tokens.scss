@@ -1,0 +1,45 @@
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/inter.woff2) format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Space Grotesk;
+  src: url(/fonts/space.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument Serif;
+  src: url(/fonts/instrument.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: JetBrains Mono;
+  src: url(/fonts/mono.woff2) format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #080f17;
+  --fg: #edf6fc;
+  --muted: #a9bdca;
+  --line: #344d5e;
+  --accent: #a6e7ff;
+  --surface-quiet: #0d1924;
+  --surface: #10232f;
+  --art: #102c3c;
+  --display: 'Space Grotesk', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --mono: 'JetBrains Mono', monospace;
+  font:
+    1rem/1.6 Inter,
+    sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  scroll-padding-block: 1.25rem;
+}

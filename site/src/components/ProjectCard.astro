@@ -1,0 +1,55 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  project: {
+    title: string;
+    type: string;
+    description: string;
+    role: string;
+    stack: readonly string[];
+    url: string;
+    action: string;
+    source?: string;
+  };
+}
+
+const { project } = Astro.props;
+---
+
+<article class="project">
+  <div class="project__cover">
+    <slot />
+  </div>
+  <div class="project__copy">
+    <p class="project__type">{project.type}</p>
+    <h3>
+      <a href={project.url} class="project__link">
+        {project.title}
+      </a>
+    </h3>
+    <p class="project__description">{project.description}</p>
+    <p class="project__role">
+      <strong>Role</strong> {project.role}
+    </p>
+    <ul class="project__stack" role="list" aria-label="Technology stack">
+      {project.stack.map((tool) => (
+        <li>{tool}</li>
+      ))}
+    </ul>
+    <div class="project__actions">
+      <span class="project__action-label" aria-hidden="true">
+        {project.action} <Arrow diagonal />
+      </span>
+      {project.source && (
+        <a
+          class="project__source-link"
+          href={project.source}
+          aria-label={`Source code for ${project.title}`}
+        >
+          Source code <Arrow diagonal />
+        </a>
+      )}
+    </div>
+  </div>
+</article>
