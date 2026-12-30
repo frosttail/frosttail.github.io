@@ -8,6 +8,7 @@ import ExpertiseArt from '../components/ExpertiseArt.astro';
 import FrontendIllustration from '../components/FrontendIllustration.astro';
 import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import gameCover from '../assets/dev-survivors.png';
 import videoCover from '../assets/video-workflow-current.webp';
 import Layout from '../layouts/Layout.astro';
 import { experience, expertise, profile, projects, skillGroups, workflow } from '../data/portfolio';
@@ -54,7 +55,16 @@ const description =
   <section class="content-section" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Featured projects</h2>
     <div class="project-grid">
-      <ProjectCard project={projects.portfolio} featured>
+      <ProjectCard project={projects.survivors} featured>
+        <Image
+          class="game-cover"
+          src={gameCover}
+          format="webp"
+          loading="lazy"
+          alt="Dev Survivors title screen with a pixel-art battle in a developer’s office"
+        />
+      </ProjectCard>
+      <ProjectCard project={projects.portfolio}>
         <div class="portfolio-cover">
           <Image
             class="portfolio-cover__image"

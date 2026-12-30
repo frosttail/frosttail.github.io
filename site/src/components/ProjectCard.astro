@@ -14,6 +14,7 @@ interface Props {
     url: string;
     action: string;
     source?: string;
+    caseStudy?: string;
   };
 }
 
@@ -63,6 +64,15 @@ const tools = skillGroups.flatMap(({ tools }) => tools);
       >
         {project.action} <Arrow diagonal />
       </a>
+      {project.caseStudy && (
+        <a
+          class="project__source-link"
+          href={project.caseStudy}
+          aria-label={`View case study for ${project.title}`}
+        >
+          View case study <Arrow diagonal />
+        </a>
+      )}
       {project.source && (
         <a
           class="project__source-link"

@@ -62,6 +62,18 @@ export const expertise = [
 ] as const;
 
 export const projects = {
+  survivors: {
+    title: 'Dev Survivors',
+    type: 'AI-assisted game development · Thai',
+    problem: 'Coordinate combat, pixel art, and game balance across four playable heroes.',
+    description:
+      'I directed AI agents on focused tasks and checked their changes with 165 automated tests and browser playthroughs.',
+    role: 'Game direction, AI agent coordination, and development',
+    stack: ['Phaser', 'TypeScript', 'Codex', 'GitHub Actions'],
+    url: 'https://frosttail.github.io/dev-survivors-play/',
+    action: 'Play game',
+    caseStudy: '/work/dev-survivors/',
+  },
   video: {
     title: 'Video Workflow',
     type: 'Interactive guide · Thai',

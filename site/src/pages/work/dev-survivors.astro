@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import gameplay from '../../assets/dev-survivors-play.png';
+import Arrow from '../../components/Arrow.astro';
+import { projects } from '../../data/portfolio';
+import Layout from '../../layouts/Layout.astro';
+
+const game = projects.survivors;
+---
+
+<Layout
+  title="Dev Survivors · Frosttail"
+  description="How I directed AI agents, tested combat, and shipped a four-hero survival game with Phaser and TypeScript."
+>
+  <article class="study">
+    <header>
+      <a class="text-link" href="/#work">
+        ← Featured projects
+      </a>
+      <h1>{game.title}</h1>
+      <p>
+        I turned frontend bugs into enemies. In this Thai-language survival game, a developer fights
+        through five shifting stages with skills like HTML Slash and CSS Laser.
+      </p>
+      <a class="button button--primary" href={game.url}>
+        Play game <Arrow diagonal />
+      </a>
+      <small>Desktop · WASD or arrow keys to move · Space to dash</small>
+    </header>
+    <figure>
+      <Image
+        src={gameplay}
+        format="webp"
+        alt="The shark developer fighting in Design Dimension with health, experience, and the dash cooldown visible"
+      />
+      <figcaption>Design Dimension, eight seconds into a run with the shark developer.</figcaption>
+    </figure>
+    <section>
+      <h2>How I directed the agents</h2>
+      <p>
+        I set the rules for combat and the visual direction. I split work into focused assignments
+        for implementation, pixel art, and independent review. For monster art, each artist worked
+        on one sprite sheet. The reviewer checked the lettering against a shared reference so Thai
+        and English names stayed legible in motion.
+      </p>
+    </section>
+    <section>
+      <h2>One decision that changed the release</h2>
+      <p>
+        I wanted visitors to jump straight into a run. I dropped the name prompt and online
+        leaderboard, then asked Codex to trace scoring through the menus, combat, storage, and end
+        screen. The final game shows survival time, kills, and boss wins. Players still unlock
+        heroes locally.
+      </p>
+      <p>
+        That choice also removed the server dependency. GitHub Actions publishes the built game to
+        GitHub Pages while the development repository stays private.
+      </p>
+    </section>
+    <section>
+      <h2>What I verified</h2>
+      <p>
+        The release passed <strong>165 automated tests</strong>, including checks for boss timeouts,
+        hero unlocks, and surrender. I also used browser automation at 960 × 540 and 1280 × 720 to
+        check the published game. I verified that players could start, surrender, restart, and pause
+        without sending a score request.
+      </p>
+      <p>The browser checks covered the opening seconds. Boss behavior was tested in simulation.</p>
+      <a class="text-link" href="https://github.com/frosttail/dev-survivors-play/actions">
+        View deployment history <Arrow diagonal />
+      </a>
+    </section>
+  </article>
+</Layout>
+<style>
+  .study {
+    max-width: 64rem;
+    margin: clamp(2rem, 6vw, 5rem) auto;
+  }
+  header,
+  section {
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+  h1 {
+    margin: 1.5rem 0 1rem;
+    font-size: clamp(2.4rem, 8vw, 5rem);
+  }
+  p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-block: 1rem;
+  }
+  strong {
+    color: var(--fg);
+  }
+  small,
+  figcaption {
+    display: block;
+    margin-top: 0.8rem;
+    color: var(--muted);
+  }
+  figure,
+  section {
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.85rem;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+  }
+</style>
