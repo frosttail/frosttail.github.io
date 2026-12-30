@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import GitHubIcon from '../assets/icons/github.svg';
-import portfolioCover from '../assets/portfolio-current.webp';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
 import Arrow from '../components/Arrow.astro';
 import Playground from '../components/Playground.astro';
 import ExpertiseArt from '../components/ExpertiseArt.astro';
@@ -52,40 +52,25 @@ const description =
     </div>
   </section>
 
-  <section class="content-section" id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Featured projects</h2>
-    <div class="project-grid">
-      <ProjectCard project={projects.survivors} featured>
-        <Image
-          class="game-cover"
-          src={gameCover}
-          format="webp"
-          loading="lazy"
-          alt="Dev Survivors title screen with a pixel-art battle in a developer’s office"
-        />
-      </ProjectCard>
-      <ProjectCard project={projects.portfolio}>
-        <div class="portfolio-cover">
-          <Image
-            class="portfolio-cover__image"
-            src={portfolioCover}
-            width={900}
-            format="webp"
-            loading="lazy"
-            alt="Frosttail Portfolio homepage with the cinematic hero and Imagine. Build. Evolve. headline"
-          />
-        </div>
-      </ProjectCard>
-      <ProjectCard project={projects.video}>
-        <Image
-          class="video-workflow-cover"
-          src={videoCover}
-          loading="lazy"
-          alt="Thai Video Workflow guide showing the introduction and the start and sample-video buttons"
-        />
-      </ProjectCard>
-    </div>
-  </section>
+  <ProjectShowcase>
+    <ProjectCard project={projects.survivors} featured>
+      <Image
+        class="game-cover"
+        src={gameCover}
+        format="webp"
+        loading="lazy"
+        alt="Dev Survivors title screen with a pixel-art battle in a developer’s office"
+      />
+    </ProjectCard>
+    <ProjectCard project={projects.video} featured>
+      <Image
+        class="video-workflow-cover"
+        src={videoCover}
+        loading="lazy"
+        alt="Thai Video Workflow guide showing the introduction and the start and sample-video buttons"
+      />
+    </ProjectCard>
+  </ProjectShowcase>
 
   <Playground />
 
