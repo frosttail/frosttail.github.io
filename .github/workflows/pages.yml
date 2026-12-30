@@ -1,4 +1,4 @@
-name: Deploy Frosttail to GitHub Pages
+name: Deploy Chanwut to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: frosttail-pages
+  group: chanwut-pages
   cancel-in-progress: false
 
 jobs:

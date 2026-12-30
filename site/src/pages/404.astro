@@ -1,11 +1,12 @@
 ---
 import Arrow from '../components/Arrow.astro';
+import { profile } from '../data/portfolio';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Page not found · Frosttail"
-  description="Return to the Frosttail portfolio home."
+  title={`Page not found · ${profile.name}`}
+  description={`Return to ${profile.name}’s portfolio.`}
   notFound
 >
   <section class="missing" aria-labelledby="missing-heading">

@@ -2,14 +2,14 @@
 import { Image } from 'astro:assets';
 import gameplay from '../../assets/dev-survivors-play.png';
 import Arrow from '../../components/Arrow.astro';
-import { projects } from '../../data/portfolio';
+import { profile, projects } from '../../data/portfolio';
 import Layout from '../../layouts/Layout.astro';
 
 const game = projects.survivors;
 ---
 
 <Layout
-  title="Dev Survivors · Frosttail"
+  title={`${game.title} · ${profile.name}`}
   description="How I directed AI agents, tested combat, and shipped a four-hero survival game with Phaser and TypeScript."
 >
   <article class="study">

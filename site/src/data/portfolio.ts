@@ -26,9 +26,7 @@ import AstroIcon from '../assets/icons/astro.svg';
 import FfmpegIcon from '../assets/icons/ffmpeg.svg';
 
 export const profile = {
-  brand: 'Frosttail',
   name: 'Chanwut',
-  handle: '@frosttail',
   role: 'Full-stack developer · Frontend engineering',
   github: 'https://github.com/frosttail',
   linkedin: 'https://www.linkedin.com/in/chanwut-thongfueang/',
@@ -87,7 +85,7 @@ export const projects = {
     source: 'https://github.com/frosttail/video-workflow',
   },
   portfolio: {
-    title: 'Frosttail Portfolio',
+    title: `${profile.name} Portfolio`,
     type: 'Personal website',
     description:
       'A static portfolio with reusable Astro components, a cinematic hero and interactive frontend demos, and a GitHub Actions workflow for GitHub Pages.',

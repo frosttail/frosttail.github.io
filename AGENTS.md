@@ -1,4 +1,4 @@
-# Frosttail Portfolio — Agent Instructions
+# Chanwut Portfolio — Agent Instructions
 
 ## Project boundary
 

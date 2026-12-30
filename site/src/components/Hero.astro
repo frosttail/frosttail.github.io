@@ -16,7 +16,7 @@ const headline = 'Imagine. Build. Evolve.';
     </video>
   </div>
   <div class="hero__copy">
-    <p class="hero__eyebrow">HELLO, WORLD. I'M FROSTTAIL.</p>
+    <p class="hero__eyebrow">HELLO, WORLD. I'M {profile.name}.</p>
     <h1 id="intro-title" aria-label={headline}>
       <span class="hero__word">Imagine.</span> <span class="hero__word">Build.</span>{' '}
       <em class="hero__word">Evolve.</em>
@@ -197,6 +197,7 @@ const headline = 'Imagine. Build. Evolve.';
   }
 
   .hero__eyebrow {
+    text-transform: uppercase;
     color: var(--accent);
     font: 500 clamp(0.65rem, 1.2vw, 0.8rem)/1.4 var(--mono);
     letter-spacing: 0.17em;

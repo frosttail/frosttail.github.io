@@ -13,18 +13,17 @@ import videoCover from '../assets/video-workflow-current.webp';
 import Layout from '../layouts/Layout.astro';
 import { experience, expertise, profile, projects, skillGroups, workflow } from '../data/portfolio';
 
-const description =
-  'Chanwut (Frosttail), a full-stack developer focused on frontend engineering, CMS integration, and AI-assisted development.';
+const description = `${profile.name}, a full-stack developer focused on frontend engineering, CMS integration, and AI-assisted development.`;
 ---
 
-<Layout title={`${profile.brand} | Home`} description={description}>
+<Layout title={`${profile.name} | Home`} description={description}>
   <Hero />
 
   <section class="content-section about" id="about" aria-labelledby="about-title">
     <h2 id="about-title">About me</h2>
     <div>
       <p class="about__lead">
-        I'm <em>Chanwut</em>, a full-stack web developer with a frontend focus.
+        I'm <em>{profile.name}</em>, a full-stack web developer with a frontend focus.
       </p>
       <p class="section-intro">
         {profile.bio} I favor reusable components and check how they behave across screen sizes and

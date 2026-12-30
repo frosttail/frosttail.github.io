@@ -1,3 +1,7 @@
+---
+import { profile } from '../data/portfolio';
+---
+
 <figure class="portrait">
   <svg
     class="portrait__art"
@@ -34,7 +38,7 @@
     src="/assets/images/profile-1-still.png"
     data-still-src="/assets/images/profile-1-still.png"
     data-animated-src="/assets/images/profile-1.gif"
-    alt="Frosttail wears headphones and codes at a computer while bobbing along to music"
+    alt={`${profile.name} wears headphones and codes at a computer while bobbing along to music`}
     width="440"
     height="441"
     fetchpriority="high"

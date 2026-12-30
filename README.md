@@ -1,6 +1,6 @@
-# Frosttail Portfolio
+# Chanwut Portfolio
 
-Astro source for the Frosttail personal portfolio. GitHub Actions builds the
+Astro source for the Chanwut personal portfolio. GitHub Actions builds the
 static site in `site/` and publishes the contents of `site/dist/` to GitHub
 Pages.
 
@@ -39,7 +39,7 @@ npm --prefix site run format:check
 
 ## Deploy to GitHub Pages
 
-Push the source to `main`, then run **Deploy Frosttail to GitHub Pages** from
+Push the source to `main`, then run **Deploy Chanwut to GitHub Pages** from
 the GitHub Actions tab. The workflow builds `site/` and deploys only
 `site/dist/`.
 
